@@ -3,6 +3,9 @@ name: Build ImmortalWrt 24.10 for WAX206
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -76,3 +79,19 @@ jobs:
             openwrt/bin/targets/mediatek/mt7622/*wax206*
             openwrt/bin/targets/mediatek/mt7622/sha256sums
           retention-days: 14
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v24.10-${{ github.run_number }}
+          name: ImmortalWrt 24.10 WAX206 (240MB UBI + WED) #${{ github.run_number }}
+          generate_release_notes: false
+          body: |
+            Netgear WAX206 ImmortalWrt 24.10 定制固件（240 MB UBI 大分区 + 默认开启 WED 无线硬件加速）。
+
+            - **系统升级**：下载 `*-netgear_wax206-squashfs-sysupgrade.bin`（跨大版本升级请取消勾选保留配置）
+            - **恢复/过渡**：`*-netgear_wax206-initramfs-recovery.itb`
+            - **内置插件**：LuCI (HTTPS/中文)、OpenVPN、WireGuard、Tailscale、PassWall (Xray + Sing-Box)、OpenClash、AdGuardHome
+          files: |
+            openwrt/bin/targets/mediatek/mt7622/*wax206*
+            openwrt/bin/targets/mediatek/mt7622/sha256sums
